@@ -249,7 +249,6 @@ p{margin:0}
 .stbar b{display:block;height:100%;width:0;background:#9553FE;transition:width .4s}
 .stapp .lp{border:0;box-shadow:none;border-radius:0;padding:0}
 .stapp .qc{max-height:calc(100vh - 330px);min-height:220px}
-.stseg{flex-wrap:wrap;justify-content:center}
 .stpag{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
 .stseg{justify-self:center;display:flex;gap:2px;padding:3px;background:linear-gradient(135deg,#f8f9fa,#e9ecef);border-radius:8px;border:1px solid #dee2e6}
 .stseg button{font:500 .9rem "Source Sans 3",system-ui,sans-serif;border:0;background:transparent;color:#31333F;padding:5px 12px;border-radius:6px;cursor:pointer}
@@ -435,7 +434,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.82rem;border-top:1px sol
         <div class="stprog"><div class="stbar"><b id="lpProg"></b></div><span id="lpProgTxt"></span></div>
         <div class="lp" id="lp">
           <div class="vc">
-            <div class="vw"><video id="lpv" muted loop autoplay playsinline preload="metadata"></video></div>
+            <div class="vw"><video id="lpv" muted loop autoplay playsinline></video></div>
             <div class="cc">
               <div class="pc" id="lpPc"><div class="pb" id="lpPb"></div><div class="ph2" id="lpPh"></div></div>
               <div class="ctl">
@@ -648,8 +647,7 @@ if ("IntersectionObserver" in window && !reduce) {
 }
 
 /* ---------- annotator demo (platform training mode) ---------- */
-const DEMO = [{"uid": "EgoSchema-0a8109fe-15b9-4f5c-b5f2-993013cb216b", "cat": "Quantity", "src": "EgoSchema", "q": "In your own words, what was the primary function of the scrapper throughout the video? discuss how it contributed to the overall process without mentioning specific actions.", "key": "E", "opts": [["A", "Inaccurately, the wrong response to question 2 states: the primary purpose of the scrapper throughout the entire video is to effectively remove excess dough from the wooden plank.", ""], ["B", "Inaccurately, question 2's incorrect response states: the primary purpose of the scrapper present in the video is to shape and form the dumplings.", ""], ["C", "Inaccurately, the wrong answer to question 2 states: the primary function of the scrapper, as shown in the video, is essentially to knead the dough.", ""], ["D", "The wrong answer to question 2 is: the primary function of the scrapper throughout the video is to roll out the dough.", ""], ["E", "The correct answer to question 2 is: the primary function of the scrapper throughout the video is to cut the dough into small pieces.", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/EgoSchema/subset/0a8109fe-15b9-4f5c-b5f2-993013cb216b.mp4", "ref": {"v": "Yes", "rel": "No", "man": "No", "qual": "No", "qn": "Text only"}}, {"uid": "NExTQA-2678162316_7", "cat": "Quantity", "src": "NExT-QA", "q": "where is this place", "key": "D", "opts": [["A", "train station", ""], ["B", "dog event", ""], ["C", "mountain", ""], ["D", "road", ""], ["E", "studio", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/train/2678162316.mp4", "ref": {"v": "Yes", "rel": "No", "man": "No", "qual": "No", "qn": "Single frame"}}, {"uid": "MVBench-mvBench_RNLTR__2", "cat": "Relation", "src": "MVBench", "q": "What happened before the person sat on the sofa/couch?", "key": "D", "opts": [["A", "Took the box.", ""], ["B", "Took the dish.", ""], ["C", "Threw the pillow.", ""], ["D", "Put down the shoe.", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/mvbench/sta/sta_video/RNLTR.mp4", "ref": {"v": "Yes", "rel": "Yes", "man": "No", "qual": "No", "qn": "Not assessed"}}, {"uid": "NExTQA-3419165274_4", "cat": "Relation", "src": "NExT-QA", "q": "how do we know the woman is working", "key": "C", "opts": [["A", "skiing", ""], ["B", "swimsuit", ""], ["C", "occupied table", ""], ["D", "squat", ""], ["E", "playing instrument", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/train/3419165274.mp4", "ref": {"v": "Yes", "rel": "Yes", "man": "No", "qual": "No", "qn": "Not assessed"}}, {"uid": "NExTQA-3207044928_3", "cat": "Relation", "src": "NExT-QA", "q": "what is the drummer wearing on his head", "key": "C", "opts": [["A", "helmet", ""], ["B", "wig", ""], ["C", "cap", ""], ["D", "spectacles", ""], ["E", "scarf", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/train/3207044928.mp4", "ref": {"v": "Yes", "rel": "Yes", "man": "No", "qual": "No", "qn": "Not assessed"}}, {"uid": "NExTQA-8107573462_11", "cat": "Relation", "src": "NExT-QA", "q": "why did the boy stay on the ground after falling down", "key": "B", "opts": [["A", "can not climb so decided to crawl", ""], ["B", "lazy", ""], ["C", "observing where to go next", ""], ["D", "to move to the camera", ""], ["E", "boy is nascent and learning", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/val/8107573462.mp4", "ref": {"v": "Yes", "rel": "Yes", "man": "No", "qual": "No", "qn": "Not assessed"}}, {"uid": "MVBench-mvBench_BJXRT", "cat": "Manner", "src": "MVBench", "q": "Which object was taken by the person?", "key": "B", "opts": [["A", "The food.", ""], ["B", "The dish.", ""], ["C", "The cup/glass/bottle.", ""], ["D", "The blanket.", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/mvbench/star/Charades_v1_480/BJXRT.mp4", "ref": {"v": "Yes", "rel": "No", "man": "Yes", "qual": "No", "qn": "Not assessed"}}, {"uid": "PerceptionTest-video_4714_3", "cat": "Manner", "src": "Perception Test", "q": "If the object were launched with a greater force or the friction was smaller, with which object would the launched object collide?", "key": "C", "opts": [["A", "lotion bottle", ""], ["B", "brush", ""], ["C", "brown wallet", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/PerceptionTest/valid/video_4714.mp4", "ref": {"v": "Yes", "rel": "No", "man": "Yes", "qual": "No", "qn": "Not assessed"}}, {"uid": "TempCompass_LP-multiple_choice_1055413730_1055973887_0_2", "cat": "Manner", "src": "TempCompass", "q": "What is happening in the second event of the video?", "key": "C", "opts": [["A", "The earth is spinning", ""], ["B", "The fire ball is expanding", ""], ["C", "Both events happen together", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/TempCompass/1055413730_1055973887_0.mp4", "ref": {"v": "Yes", "rel": "No", "man": "Yes", "qual": "No", "qn": "Not assessed"}}, {"uid": "NExTQA-7181477329_5", "cat": "Manner", "src": "NExT-QA", "q": "what type of event is occuring", "key": "C", "opts": [["A", "talent perfromance", ""], ["B", "family gathering", ""], ["C", "concert", ""], ["D", "camping", ""], ["E", "rowing competition", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/train/7181477329.mp4", "ref": {"v": "Yes", "rel": "No", "man": "Yes", "qual": "No", "qn": "Not assessed"}}, {"uid": "NExTQA-10592146095_10", "cat": "Quality", "src": "NExT-QA", "q": "how many children is involved in the video", "key": "B", "opts": [["A", "seven", ""], ["B", "six", ""], ["C", "four", ""], ["D", "three", ""], ["E", "two", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/NExT-QA/train/10592146095.mp4", "ref": {"v": "Yes", "rel": "No", "man": "No", "qual": "Yes", "qn": "Not assessed"}}, {"uid": "TempCompass_LP-caption_matching_1090578917_reverse_0", "cat": "Quality", "src": "TempCompass", "q": "Which caption matches the video better?", "key": "A", "opts": [["A", "Caption A: The man is leaping to his left.", ""], ["B", "Caption B: The man is leaping to his right.", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/TempCompass/1090578917_reverse.mp4", "ref": {"v": "Yes", "rel": "No", "man": "No", "qual": "Yes", "qn": "Not assessed"}}, {"uid": "MVBench-mvBench_SW5TC", "cat": "Quality", "src": "MVBench", "q": "At what moment in the video does the action 'person laughs at a tv' occur?", "key": "D", "opts": [["A", "In the middle of the video.", ""], ["B", "At the beginning of the video.", ""], ["C", "Throughout the entire video.", ""], ["D", "At the end of the video.", ""]], "video": "https://huggingface.co/datasets/chancharikm/QualityCheck/resolve/main/mvbench/sta/sta_video/SW5TC.mp4", "ref": {"v": "Yes", "rel": "No", "man": "No", "qual": "Yes", "qn": "Not assessed"}}];
-const demoEsc = value => String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "'":"&#39;"}[ch]));
+const UID = {manner:"MVBench-mvBench_getty-farmer-spraying-water-on-plants-in-greenhouse-video-id542355444_4", quality:"MVBench-mvBench_getty-four-businessmen-race-on-multicoloured-space-hoppers-on-the-floor-of-video-iddv1423014_4", quantity:"NExTQA-3425596660_2", relation:"NExTQA-3207044928_3", correct:"NExTQA-3540508501_2"};
 const GROUPS = [
   {title:"Original Question", qs:e => [{k:"orig", type:"single", text:e.q, opts:e.opts.map(([L,t])=>`${L}. ${t}`), gt:`${e.key}. ${e.opts.find(o=>o[0]===e.key)[1]}`}]},
   {title:"Label Issues", qs:e => [
@@ -657,47 +655,45 @@ const GROUPS = [
     {k:"rel", type:"single", text:"Relation: Does the sample contain irrelevant information?", opts:["Yes","No"], gt:e.ref.rel},
     {k:"man", type:"single", text:"Manner: Does the sample contain information that cannot be uniquely mapped to a single referent?", opts:["Yes","No"], gt:e.ref.man},
     {k:"qual", type:"single", text:"Quality: Does the sample contain an incorrect ground-truth answer?", opts:["Yes","No"], gt:e.ref.qual},
-    {k:"qn", type:"single", text:"Quantity: What is the minimal evidence sufficient to answer the question?", opts:["All sources","Text only","Audio only","Single frame","Not assessed"], gt:e.ref.qn},
+    {k:"qn", type:"single", text:"Quantity: What is the minimal evidence sufficient to answer the question?", opts:["All sources","Text only","Audio only","Single frame"], gt:e.ref.qn},
   ]}
 ];
 let lpEx = 0, lpTab = 0, lpAns = {}, lpDone = new Set();
 const lpv = $("#lpv");
 const fmt = t => `${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,"0")}`;
-$("#lpPick").innerHTML = DEMO.map((e,i)=>`<button aria-pressed="${i===0}">${i+1}</button>`).join("");
-const lpGo = i => { lpEx = (i + DEMO.length) % DEMO.length; $("#lpPick").querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-pressed", j===lpEx)); lpLoad(); };
+$("#lpPick").innerHTML = EX.map((e,i)=>`<button aria-pressed="${i===0}">${i+1}</button>`).join("");
+const lpGo = i => { lpEx = (i + EX.length) % EX.length; $("#lpPick").querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-pressed", j===lpEx)); lpLoad(); };
 $("#lpPick").querySelectorAll("button").forEach((b,i) => b.onclick = () => lpGo(i));
 $("#lpPrev").onclick = () => lpGo(lpEx - 1); $("#lpNext").onclick = () => lpGo(lpEx + 1);
 function lpLoad(){
-  const e = DEMO[lpEx]; lpTab = 0; lpAns = {}; lpDone = new Set();
-  lpv.src = e.video; lpv.playbackRate = 1; $("#lpSpd").textContent = "1x";
+  const e = EX[lpEx]; lpTab = 0; lpAns = {}; lpDone = new Set();
+  lpv.src = VIDS[e.id]; lpv.playbackRate = 1; $("#lpSpd").textContent = "1x";
   if (!reduce) lpv.play().catch(()=>{}); else lpv.pause();
   lpRender();
 }
 function lpRender(){
-  const e = DEMO[lpEx];
+  const e = EX[lpEx];
   const det = GROUPS.map(g => lpDone.has(g.title) ? `✅ ${g.title}` : `<span class="g">${g.title}</span>`).join(" | ");
-  $("#lpHdr").innerHTML = `${demoEsc(e.uid)}<br>${det} - Progress: ${lpDone.size}/${GROUPS.length} Complete`;
-  $("#lpPageInfo").textContent = `Video ${lpEx+1} of ${DEMO.length}`;
-  const pct = Math.round(100 * (lpEx * GROUPS.length + lpDone.size) / (DEMO.length * GROUPS.length));
+  $("#lpHdr").innerHTML = `${UID[e.id]}<br>${det} - Progress: ${lpDone.size}/${GROUPS.length} Complete`;
+  $("#lpPageInfo").textContent = `Video ${lpEx+1} of ${EX.length}`;
+  const pct = Math.round(100 * (lpEx * GROUPS.length + lpDone.size) / (EX.length * GROUPS.length));
   $("#lpProg").style.width = pct + "%"; $("#lpProgTxt").textContent = `Overall progress: ${pct}%`;
   $("#lpTabs").innerHTML = GROUPS.map((g,i)=>`<button class="tb" role="tab" aria-selected="${i===lpTab}">${lpDone.has(g.title)?"✅":"📝"} ${g.title}</button>`).join("");
   $("#lpTabs").querySelectorAll(".tb").forEach((b,i) => b.onclick = () => { lpTab = i; lpRender(); });
   const g = GROUPS[lpTab], done = lpDone.has(g.title), qs = g.qs(e);
   let html = "";
   qs.forEach(q => {
-    if (q.k === "qn" && e.ref.qn === "Not assessed") { html += `<div class="qi">${demoEsc(q.text)}</div><div class="al">Not assessed: answer-validity checks take precedence.</div>`; return; }
-    html += `<div class="qi">❓ ${demoEsc(q.text)}</div>`;
-    if (q.type === "desc") { html += `<textarea class="ta" data-k="${q.k}" ${done?"disabled":""} aria-label="${demoEsc(q.text)}">${demoEsc(lpAns[q.k]||"")}</textarea>`; return; }
+    html += `<div class="qi">❓ ${q.text}</div>`;
+    if (q.type === "desc") { html += `<textarea class="ta" data-k="${q.k}" ${done?"disabled":""} aria-label="${q.text}">${lpAns[q.k]||""}</textarea>`; return; }
     const mine = lpAns[q.k];
-    if (done && q.k === "orig") html += `<div class="al">Benchmark reference: ${demoEsc(q.gt)}. This is the dataset label, which may be incorrect or ambiguous. Assess the sample in Label Issues.</div>`;
-    else if (done) html += mine === q.gt ? `<div class="al ok">✅ Excellent! You selected the correct answer.</div>` : `<div class="al no">❌ Incorrect. The ground truth answer is highlighted below.</div>`;
+    if (done) html += mine === q.gt ? `<div class="al ok">✅ Excellent! You selected the correct answer.</div>` : `<div class="al no">❌ Incorrect. The ground truth answer is highlighted below.</div>`;
     html += `<div class="rg ${done?"dis":""}" role="radiogroup" data-k="${q.k}">` + q.opts.map(o => {
-      let label = demoEsc(o);
-      if (done && o === q.gt) label = `🏆 ${demoEsc(o)} (${q.k === "orig" ? "Benchmark reference" : "Audit label"})`;
-      else if (done && o === mine) label = `${q.k === "orig" ? "" : "❌ "}${demoEsc(o)} (Your Answer)`;
-      return `<span class="rl" role="radio" tabindex="0" aria-checked="${mine===o}" data-v="${demoEsc(o)}"><i></i>${label}</span>`; }).join("") + `</div>`;
+      let label = o;
+      if (done && o === q.gt) label = `🏆 ${o} (Ground Truth)`;
+      else if (done && o === mine) label = `❌ ${o} (Your Answer)`;
+      return `<span class="rl" role="radio" tabindex="0" aria-checked="${mine===o}" data-v="${o}"><i></i>${label}</span>`; }).join("") + `</div>`;
   });
-  const missing = qs.filter(q => q.type === "single" && q.gt !== "Not assessed" && !lpAns[q.k]).length;
+  const missing = qs.filter(q => q.type === "single" && !lpAns[q.k]).length;
   html += done ? `<button class="sbtn" disabled>🔒 Already Submitted</button>` : `<button class="sbtn" id="lpSub">Submit Answers</button>`;
   $("#lpQ").innerHTML = html;
   if (!done) {
@@ -706,12 +702,11 @@ function lpRender(){
       r.onclick = choose; r.onkeydown = ev => { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); choose(); } }; }));
     $("#lpQ").querySelectorAll(".ta").forEach(t => t.oninput = () => lpAns[t.dataset.k] = t.value);
     $("#lpSub").onclick = () => {
-      const left = qs.filter(q => q.type === "single" && q.gt !== "Not assessed" && !lpAns[q.k]).length;
+      const left = qs.filter(q => q.type === "single" && !lpAns[q.k]).length;
       if (left) { $("#lpSub").textContent = `Please answer all ${left} remaining question${left>1?"s":""}`; return; }
       lpDone.add(g.title); lpRender(); };
   }
 }
-lpv.onerror = () => { $("#lpTime").textContent = "Video unavailable — try another sample"; };
 lpv.ontimeupdate = () => { const p = lpv.duration ? 100*lpv.currentTime/lpv.duration : 0; $("#lpPb").style.width = p + "%"; $("#lpPh").style.left = p + "%"; $("#lpTime").textContent = `${fmt(lpv.currentTime)} / ${fmt(lpv.duration||0)}`; };
 $("#lpPlay").onclick = () => { if (lpv.paused) { lpv.play().catch(()=>{}); } else lpv.pause(); };
 lpv.onplay = () => $("#lpPlay").textContent = "⏸️"; lpv.onpause = () => $("#lpPlay").textContent = "▶️";
