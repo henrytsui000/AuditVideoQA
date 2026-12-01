@@ -401,7 +401,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.82rem;border-top:1px sol
 .blog-view .maxims{display:block;max-width:740px;margin:auto}.blog-view .mx{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:20px 0;background:none}.blog-view .mx .big{display:none}
 .blog-view .ef{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}.blog-view .ef summary{display:block;pointer-events:none;padding:20px 0}.blog-view .ef .body{padding:0 0 24px;grid-template-columns:1fr;gap:20px}.blog-view .ef .ttl{font-size:1.2rem}
 .blog-view .take{border-radius:0;background:none;border-left:2px solid var(--muted)}.blog-view .btn{border-radius:3px}.blog-view .tbl{border-radius:0}
-.platform-figure{display:none}.blog-view .platform-figure{display:block;max-width:900px;margin:24px auto}.platform-figure img{width:100%;height:auto;border:1px solid var(--line)}.platform-figure figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}
+.platform-figure{display:none}.blog-view .platform-figure{display:block;max-width:740px;margin:24px auto}.platform-figure img{width:100%;height:auto;border:1px solid var(--line)}.platform-figure figcaption{font-size:.9rem;color:var(--muted);margin-top:10px}
 
 /* Compact reading controls and consistent section-title hierarchy. */
 .reading-mode{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(64px + env(safe-area-inset-right,0px));z-index:30;padding:0;border:0;gap:0;font-size:.8rem}
@@ -471,12 +471,21 @@ footer{padding-block:36px;color:var(--muted);font-size:.82rem;border-top:1px sol
 
 
 .blog-view .drow .seg span,.blog-view .drow .pct b{font-family:"Caveat",cursive;font-style:normal;font-weight:600}
-.blog-view .drow .seg span{font-size:1.1rem}
+.blog-view .drow .seg span{font-size:1rem;line-height:1;align-items:center;padding-bottom:3px}
 .take{grid-template-columns:1fr;gap:8px;align-items:start}
 .take .eyebrow{font-family:"Caveat",cursive;font-size:1.5rem;font-weight:700;font-style:normal;text-transform:none;letter-spacing:0;line-height:1.2}
 .take p{font-family:var(--sans);font-style:normal;letter-spacing:0;line-height:1.5}
 
 #youtubeLink{font-family:inherit}
+
+/* Keep handwritten numeric labels within their chart tracks. */
+.seg span{line-height:1}
+.blog-view #eff{max-width:740px;margin-inline:auto}
+.blog-view .ef .ch{min-width:0;padding-right:38px}
+.blog-view .ef .cr{grid-template-columns:132px minmax(0,1fr)}
+.blog-view .ef .dval,.blog-view .ef .hb em,.blog-view .ef .stack div{font-family:"Caveat",cursive;font-size:1.05rem;font-weight:600;font-style:normal;line-height:1}
+.blog-view .ef .stack div{padding-bottom:3px}
+@media(max-width:520px){.blog-view .ef .cr{grid-template-columns:104px minmax(0,1fr);gap:8px}.blog-view .ef .ch{padding-right:30px}}
 </style>
 
 <div class="herobg dark"><div class="mosaic" id="mosaic" aria-hidden="true"></div><div class="wrap">
