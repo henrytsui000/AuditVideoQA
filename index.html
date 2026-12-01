@@ -495,7 +495,16 @@ footer{padding-block:36px;color:var(--muted);font-size:.82rem;border-top:1px sol
 .blog-view .tbl{width:100%;max-width:840px;margin-inline:auto}
 
 .blog-view #dist,.blog-view #eff,.blog-view .platform-figure,.blog-view .maxims{width:100%;max-width:840px;margin-inline:auto}
-.blog-view .blog-examples{max-width:840px;margin-inline:auto}
+.blog-view .take{width:100%;max-width:840px;margin-inline:auto}
+
+/* Compact detection results without clipping columns or changing values. */
+#vidcheck table{table-layout:fixed;font-size:.8rem;min-width:620px}
+#vidcheck th,#vidcheck td{padding:10px 6px;text-align:center}
+#vidcheck thead th{white-space:normal;font-size:.65rem;letter-spacing:.02em;line-height:1.4}
+#vidcheck th:first-child{width:20%;text-align:left}
+#vidcheck tbody th{white-space:normal;font-family:var(--sans);font-size:.8rem;text-transform:none;letter-spacing:0}
+#vidcheck .acc small{font-size:.8em}
+.blog-view .citation{max-width:872px;padding-inline:16px}
 </style>
 
 <div class="herobg dark"><div class="mosaic" id="mosaic" aria-hidden="true"></div><div class="wrap">
