@@ -539,7 +539,7 @@ footer{padding-block:36px;color:var(--muted);font-size:.82rem;border-top:1px sol
 <section class="band" id="maxims">
   <div class="wrap">
     <div class="head c"><h2>Grice’s communication principles</h2><a class="src" href="https://en.wikipedia.org/wiki/Cooperative_principle" target="_blank" rel="noopener">Grice (1975), “Logic and Conversation” ↗</a><p class="page-intro">We adapt Grice’s principles of cooperative communication into four checks for VideoQA samples. They specify whether a question has a clear, correct answer and requires the intended evidence. An ordered decision procedure turns these principles into a shared protocol for human and automatic audits.</p></div>
-    <div class="blog-copy"><p>We treat the video, question, options, and answer key as one act of communication. Grice’s principles of cooperative communication provide a structure for checking whether that communication supports a meaningful evaluation.</p><p>Our checks cover answer validity and the evidence needed to answer. Finding a useful key frame can itself be a video-understanding skill: we flag a single-frame shortcut only when more than 75% of individual frames independently suffice.</p></div>
+    <div class="blog-copy"><p>We treat the video, question, options, and answer key as one act of communication. Grice’s principles of cooperative communication provide a structure for checking whether that communication supports a meaningful evaluation.</p><p>Our checks cover answer validity and the evidence needed to obtain that answer. We also check whether a single frame could have provided the answer. Because <em>finding</em> a useful key frame itself requires video understanding, we flag a sample as a single-frame shortcut only when more than 75% of individual frames independently suffice.</p></div>
     <div class="maxims" id="maxgrid"></div>
   </div>
 </section>
@@ -678,10 +678,10 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const EX = [
   {id:"manner", cat:"Manner", cls:"c-mn", src:"MVBench", q:"What is the action performed by the person in the video?", key:"C",
    opts:[["A","gardening","v"],["B","watering","v"],["C","spraying","v"],["D","sprinkling","v"]],
-   why:"All four options fit. Only one earns credit.", ref:{v:"Yes",rel:"No",man:"Yes",qual:"No",qn:"All sources"}},
+   why:"All four options are valid.", ref:{v:"Yes",rel:"No",man:"Yes",qual:"No",qn:"All sources"}},
   {id:"quality", cat:"Quality", cls:"c-ql", src:"MVBench", q:"What activity does the video depict?", key:"D",
    opts:[["A","balancing",""],["B","crouching",""],["C","jumping","v"],["D","plunging","x"]],
-   why:"They bounce on space hoppers. The key says “plunging”.", ref:{v:"Yes",rel:"No",man:"No",qual:"Yes",qn:"All sources"}},
+   why:"The labeled answer is plunging, but the subjects are actually jumping.", ref:{v:"Yes",rel:"No",man:"No",qual:"Yes",qn:"All sources"}},
   {id:"quantity", cat:"Quantity", cls:"c-qn", src:"NExT-QA", q:"Why is the bald man holding a phone to his ear?", key:"D",
    opts:[["A","take pictures",""],["B","filming the baby",""],["C","playing a game",""],["D","talk to someone in phone","v"],["E","record for memory",""]],
    why:"The question text alone gives the answer away.", ref:{v:"Yes",rel:"No",man:"No",qual:"No",qn:"Text only"}},
